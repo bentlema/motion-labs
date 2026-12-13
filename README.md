@@ -4,6 +4,24 @@
 
 Each lab runs in a browser. Choose an experiment and change a setting to see how it affects the motion.
 
+## Newton’s laws and momentum
+
+The first eight experiments share a single self-contained page. Each numbered link opens its own experiment. Use Run, pause or drag the clock to compare trials. Reset restores the opening settings.
+
+- [01 · The gliding puck](https://bentlema.github.io/motion-labs/Newton-Labs.html#01) · Send a puck across the ice. Add friction and watch the spacing between its tracks change.
+- [02 · The two carts](https://bentlema.github.io/motion-labs/Newton-Labs.html#02) · Push two carts equally. Change the mass of the blue cart and compare speeds.
+- [03 · Robots in space](https://bentlema.github.io/motion-labs/Newton-Labs.html#03) · Watch two robots push apart. Compare the forces at their hands with the speeds after release.
+- [04 · Inertia and momentum](https://bentlema.github.io/motion-labs/Newton-Labs.html#04) · Bounce a puck off a bumper. Track what reverses and what stays the same.
+
+## Everyday motion
+
+- [05 · The train toss](https://bentlema.github.io/motion-labs/Newton-Labs.html#05) · See a ball tossed straight up from a moving train. Switch from the passenger to the platform.
+- [06 · The hay wagon race](https://bentlema.github.io/motion-labs/Newton-Labs.html#06) · Pull two loaded wagons from rest. See how much extra pull it takes to double the speed.
+- [07 · The balloon ride](https://bentlema.github.io/motion-labs/Newton-Labs.html#07) · Flip a balloon on a string. Follow the escaping air and the balloon as they move apart.
+- [08 · The mine cart catch](https://bentlema.github.io/motion-labs/Newton-Labs.html#08) · Couple a moving cart to a parked one. Compare momentum and kinetic energy before and after.
+
+## Rotation and motorcycles
+
 - [Circular motion](https://bentlema.github.io/motion-labs/Circular-Motion-Lab.html) · Follow a point on a spinning top, a motorcycle in a bend or a planet in orbit. Switch viewpoints to see what changes.
 - [Motorcycle wheels](https://bentlema.github.io/motion-labs/Motorcycle-Wheel-Lab.html) · Reverse the spin of a wheel. See how its angular momentum affects stability and precession.
 - [Countersteering](https://bentlema.github.io/motion-labs/Countersteering-Lab-v2.html) · Push one grip and pull the other. Compare the paths of two bikes as they approach a pair of cones.
