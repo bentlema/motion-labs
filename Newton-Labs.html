@@ -15,6 +15,7 @@ a:hover{text-decoration:underline}
 header,nav,.line,.pair,.transport,.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 header{font-size:14px;padding-bottom:13px;border-bottom:1px solid var(--line)}
 header a{padding:6px 0}
+#video:not([hidden]){display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 .top{margin:22px 0 26px;flex-wrap:wrap}
 small{font:800 12px/1.3 system-ui,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal)}
 h1,h2{font:700 clamp(33px,4.2vw,53px)/1.05 Georgia,serif;letter-spacing:-.038em;margin:7px 0 0}
@@ -68,7 +69,7 @@ footer{margin-top:23px;padding-top:14px;font-size:13px;color:#49616e;border-top:
 </style></head>
 <body><main>
 <header><a href="./">← All labs</a><a id="next" href="#02">Next lab →</a></header>
-<div class="top"><div><small id="topic"></small><h1 id="title"></h1></div><nav aria-label="Choose an experiment"></nav></div>
+<div class="top"><div><small id="topic"></small><h1 id="title"></h1><a id="video" hidden target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div><nav aria-label="Choose an experiment"></nav></div>
 <div class="layout">
 <section aria-label="Simulation">
 <figure>
@@ -260,31 +261,31 @@ function ore(x,j,angle,t,mass) {
 }
 // Values in SI units. The clock is simulated time. Illustrations are enlarged.
 const lessons=[
- {title:"The gliding puck",law:"Newton’s first law",summary:"Send a puck across the ice. Add friction and watch the spacing between its tracks change.",
+ {title:"The gliding puck",video:"PJC5d2XwXy8",law:"Newton’s first law",summary:"Send a puck across the ice. Add friction and watch the spacing between its tracks change.",
  question:"Does the puck need another push?",controls:[["Launch speed",0,6,1,5,"m/s"],["Slowing from friction",0,4,.5,0,"m/s²"]],
  task:"Start at 5 m/s. Stop the puck in exactly 2.5 seconds.",hint:"Divide the starting speed by the stopping time to find the slowing rate.",
  note:"The stick has already let go. On level ice the upward support and downward weight balance. With no horizontal force, velocity stays constant. Each dot marks one second.",formula:"v = v₀ − at, until the puck stops"},
- {title:"The two carts",law:"Newton’s second law",summary:"Push two carts equally. Change the mass of the blue cart and compare speeds.",
+ {title:"The two carts",video:"Qy-RdW-2Frw",law:"Newton’s second law",summary:"Push two carts equally. Change the mass of the blue cart and compare speeds.",
  question:"Which cart speeds up faster?",controls:[["Net force on each",2,8,1,6,"N"],["Blue cart mass",2,8,1,4,"kg"]],
  task:"Keep the force at 6 N. Make the blue cart reach 2 m/s in two seconds.",hint:"A speed gain of 2 m/s over 2 seconds takes an acceleration of 1 m/s².",
  note:"Both carts start from rest. The red cart always has 2 kg of mass. A larger mass gives a smaller acceleration for the same net force.",formula:"a = Fₙₑₜ / m   ·   v = at"},
- {title:"Robots in space",law:"Newton’s third law",summary:"Watch two robots push apart. Compare the forces at their hands with the speeds after release.",
+ {title:"Robots in space",video:"R9aBPw2HxDQ",law:"Newton’s third law",summary:"Watch two robots push apart. Compare the forces at their hands with the speeds after release.",
  question:"Does the lighter robot push less?",controls:[["Push strength",5,15,1,10,"N"],["Blue robot mass",5,15,1,5,"kg"]],
  task:"Get the two robots to drift apart at the same speed after release.",hint:"Each robot receives the same size impulse. Compare the two masses.",
  note:"Orange has a mass of 10 kg. The equal and opposite forces act on different robots for half a second. After contact, each drifts at a constant velocity in the original rest frame.",formula:"F₁₂ = −F₂₁   ·   Δv = FΔt / m"},
- {title:"Inertia and momentum",law:"Momentum",summary:"Bounce a puck off a bumper. Track what reverses and what stays the same.",
+ {title:"Inertia and momentum",video:"aMkMbZiz6iM",law:"Momentum",summary:"Bounce a puck off a bumper. Track what reverses and what stays the same.",
  question:"What goes to zero when the puck stops?",controls:[["Puck mass",.1,.5,.1,.2,"kg"],["Launch speed",1,10,1,5,"m/s"]],
  task:"Use a 0.2 kg puck. Make its momentum −2 kg·m/s on the return trip.",hint:"Right is positive. Double the starting speed and pause after the bounce.",
  note:"An ideal fixed bumper reverses the velocity at 8 m. A catcher stops the returning puck. Both exert external impulses. Mass measures the puck’s inertia and stays constant.",formula:"p = mv   ·   Right is positive"},
- {title:"The train toss",law:"Newton’s first law",summary:"See a ball tossed straight up from a moving train. Switch from the passenger to the platform.",
+ {title:"The train toss",video:"3b0JCsTJ8gA",law:"Newton’s first law",summary:"See a ball tossed straight up from a moving train. Switch from the passenger to the platform.",
  question:"Will the ball land behind the hand?",controls:[["Train speed",0,5,.5,4,"m/s"],["Viewpoint",["Passenger","Platform"],0]],
  task:"See a 3 m horizontal trip from the platform. Switch to the passenger’s view to compare.",hint:"The ball is in the air for one second. Change the speed, then run the full toss in the platform view.",
  note:"The ball rises at 4.9 m/s on release and gravity slows its climb. Ignore drag. The train maintains steady speed. Both observers agree on the catch, even though they see different paths.",formula:"x = vₓt   ·   y = 4.9t − 4.9t²"},
- {title:"The hay wagon race",law:"Newton’s second law",summary:"Pull two loaded wagons from rest. See how much extra pull it takes to double the speed.",
+ {title:"The hay wagon race",video:"H17z2qdJsY8",law:"Newton’s second law",summary:"Pull two loaded wagons from rest. See how much extra pull it takes to double the speed.",
  question:"What does doubling the pull do?",controls:[["Lower wagon pull",100,500,50,400,"N"],["Mass of each wagon",100,200,25,100,"kg"]],
  task:"Load each wagon to 150 kg. Make the lower one reach 4 m/s in two seconds.",hint:"The lower wagon must gain 2 m/s each second. Multiply that acceleration by its mass.",
  note:"The upper wagon always gets a 200 N net pull. Each net pull includes any resistance. Both wagons start from rest. Compare the distances at one second and two seconds.",formula:"a = Fₙₑₜ / m   ·   x = ½at²"},
- {title:"The balloon ride",law:"Newton’s third law",summary:"Flip a balloon on a string. Follow the escaping air and the balloon as they move apart.",
+ {title:"The balloon ride",video:"PoxP-H_2vtQ",law:"Newton’s third law",summary:"Flip a balloon on a string. Follow the escaping air and the balloon as they move apart.",
  question:"Which way will the balloon travel?",controls:[["Opening faces",["Left","Right"],0],["Air burst",["Gentle","Strong"],1]],
  task:"Send the balloon to the left with a gentle burst. Watch what happens when the air stops escaping.",hint:"The balloon moves away from the opening. Try sending the air to the right.",
  note:"The balloon pushes the escaping air. The air pushes back equally on the balloon. The arrows show forces on two different objects. This simplified model ignores drag and string friction.",formula:"Force on air = −force on balloon"},
@@ -482,6 +483,15 @@ function choose(){
  const L=lessons[n]
  document.title=num(n)+" · "+L.title+" · Motion Studies"
  setText("title",L.title)
+ const video=$("video")
+ video.hidden=!L.video
+ if(L.video){
+  video.href="https://www.youtube.com/watch?v="+L.video
+  video.setAttribute("aria-label","Watch "+L.title+" on YouTube (opens in a new tab)")
+ }else{
+  video.removeAttribute("href")
+  video.removeAttribute("aria-label")
+ }
  setText("topic","Lesson "+num(n)+"  /  "+L.law)
  setText("question",L.question);setText("task",L.task)
  setText("formula",L.formula);setText("explain",L.note)
