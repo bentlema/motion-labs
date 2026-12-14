@@ -26,11 +26,16 @@ figure{padding:14px}svg{max-height:36vh}.legend{font-size:12px}nav{gap:6px}#sent
 .labbar a{font:700 14px/1.2 system-ui,sans-serif;padding:8px 0;color:#086b66;text-decoration:none}
 .labbar a:hover{text-decoration:underline}.labbar a:focus-visible{outline:3px solid #e36e30;outline-offset:3px}
 @media(max-width:460px){.labbar a{font-size:13px}.labbar{margin-bottom:8px}}
+.film-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:10px 0 14px;font:700 15px/1.35 system-ui,sans-serif}
+.film-links a.film-link{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;background:transparent;border:none;border-radius:0;color:#08635c;text-decoration:underline;text-underline-offset:3px}
+.film-links a.film-link:focus-visible{outline:3px solid #bc5318;outline-offset:3px}
+.film-links a[hidden]{display:none}
 </style>
 <main>
 <div class="labbar"><a href="./">← All labs</a><a href="Motorcycle-Wheel-Lab.html">Motorcycle wheels →</a></div>
 
 <header><span>◉ &nbsp; MOTION STUDIES</span> 09 + 10 &nbsp; / &nbsp; LAB</header>
+<div class="film-links"><a class="film-link" href="https://www.youtube.com/watch?v=alHf1vVZrtI" target="_blank" rel="noopener noreferrer">Watch 09 · The spinning top on YouTube ↗</a><a class="film-link" hidden href="https://www.youtube.com/watch?v=bCRaU-FSjnw" target="_blank" rel="noopener noreferrer">Watch 10 · Motorcycles and orbits on YouTube ↗</a></div>
 <h1>What changes when you turn with it?</h1>
 <nav aria-label="Object"><button>Toy top</button><button>Motorcycle</button><button>Planet</button></nav>
 <div class="grid">
@@ -103,6 +108,7 @@ function update(){
  $("result").textContent=m.a(x).toFixed(index===2?3:2)+(index===2?" ×":" m/s²")
 }
 function show(){
+ document.querySelectorAll(".film-link").forEach((a,i)=>{a.hidden=i!==(index===0?0:1)})
  const m=modes[index]
  modes.forEach((_,i)=>{
    $("case"+i).style.display=i===index?"":"none"
