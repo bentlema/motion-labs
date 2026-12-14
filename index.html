@@ -36,12 +36,17 @@ nav{display:flex;flex-wrap:wrap;gap:9px}nav a{font-size:14px;font-weight:700;col
 @media(min-width:1050px){.grid{grid-template-columns:repeat(4,1fr)}main{width:min(1280px,94%)}}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.grid a{display:grid;grid-template-columns:31% auto;align-items:stretch}.grid figure{display:grid;align-items:center}.grid svg{width:112%;margin-left:-6%}.grid figure{overflow:hidden}h3{font-size:22px}.desc{padding:10px 13px 14px}.desc p{font-size:14px}.topline span{font-size:19px}nav a{font-size:13px;padding:7px 9px}}
+.film-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:10px 0 14px;font:700 15px/1.35 system-ui,sans-serif}
+.film-links a.film-link{display:inline-flex;align-items:center;min-height:44px;padding:4px 0;background:transparent;border:none;border-radius:0;color:#08635c;text-decoration:underline;text-underline-offset:3px}
+.film-links a.film-link:focus-visible{outline:3px solid #bc5318;outline-offset:3px}
+.film-links a[hidden]{display:none}
 </style></head>
 <body><main>
 <header><b><i aria-hidden="true"></i>MOTION STUDIES</b><span>LESSONS 01 – 15</span></header>
 <h1>Physics labs</h1>
 <p class="intro">Pick a lab, change one thing and see how the motion responds.</p>
 <nav aria-label="Lab groups"><a href="#laws">Newton’s laws</a><a href="#everyday">Everyday motion</a><a href="#rotation">Rotation</a></nav>
+<div class="film-links"><a class="film-link" href="https://www.youtube.com/playlist?list=PLcOwTixbHyx8" target="_blank" rel="noopener noreferrer">Watch the physics playlist ↗</a><a class="film-link" href="https://www.youtube.com/watch?v=hDwA1z3ca84" target="_blank" rel="noopener noreferrer">Special · Center of gravity and tractor balance ↗</a></div>
 <h2 class="group" id="laws">01 – 04  /  Newton’s laws and momentum</h2>
 <div class="grid">
 <a href="Newton-Labs.html#01">
