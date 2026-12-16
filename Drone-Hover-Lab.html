@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch the line · Drone Hover | Motion Studies 27</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081d2e;color:#fff6df;font:16px/1.5 system-ui,sans-serif;--gold:#ffce42;--mint:#65f3d9;--line:#29506b;--soft:#bfdae8}
+main{max-width:1200px;padding:22px 4% 42px;margin:auto}
+header,.row,.numbers,.layout,.actions,.examples{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,.kicker,footer{font:bold 12px/1.5 monospace;letter-spacing:1.5px;color:var(--mint);text-transform:uppercase}
+header{border-bottom:1px solid var(--line);padding:0 0 15px;color:#fffae9}
+header b{color:var(--mint)}header i{display:inline-block;transform:skew(-18deg);background:var(--mint);width:6px;height:15px;margin:0 27px 0 3px;box-shadow:9px 0 #fff,18px 0 var(--gold);vertical-align:-2px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,'DejaVu Serif',serif;line-height:1.15}h1{font-size:clamp(36px,5.2vw,62px);color:var(--gold);letter-spacing:-.045em;margin:22px 0 6px}h2{font-size:clamp(23px,2.7vw,30px);margin:6px 0 10px}
+p{color:var(--soft)}.intro{font-size:clamp(16px,1.55vw,19px);margin:9px 0 23px}
+.layout,.examples{align-items:stretch;gap:18px}.layout>section:first-child{flex:1.53;min-width:0}.layout>section:last-child{flex:1;min-width:0}
+.card{background:#0f2d42;padding:21px;border:1px solid var(--line);border-radius:20px}
+section.instrument{padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+svg{display:block;width:100%}button{font:700 15px/1.25 system-ui;cursor:pointer;border:1px solid #416781;background:#193e56;color:#fff5df;border-radius:10px;min-height:43px;padding:11px 14px}button:hover{background:#245771}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:4px}button[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#11494e}
+button.primary{background:var(--gold);color:#11213a;border-color:var(--gold)}.primary:hover{background:#ffe594}
+.actions{flex-wrap:wrap;justify-content:start;gap:7px}.actions>*{flex:auto}.controls h2{margin-bottom:9px}
+label{display:block;font-weight:700}input[type=range]{width:100%;height:24px;margin:8px 0;accent-color:var(--gold);cursor:pointer}output,.value{font:700 17px monospace;color:var(--gold)}.numbers{margin:12px 1px 1px;gap:5px}.numbers div{flex:1;background:#091f31;border-radius:11px;padding:11px 10px;font-size:13px;color:#c7e4ed}.numbers b{font:bold clamp(17px,1.8vw,24px) monospace;display:block;color:var(--mint);margin-top:4px}
+.small{font-size:14px;margin:7px 0}.block{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+#feedback{font-size:15px;background:#0a2233;color:#e5f7f3;border-left:3px solid var(--gold);padding:10px 13px;margin-top:12px;min-height:72px}
+#state{color:var(--mint);font-weight:700}#restore{width:100%;margin-top:8px}
+#scrub{margin:9px 0 2px}.flight{margin:10px 0 14px}.chart{margin-top:18px}.chart svg{margin-top:16px}#annotation{color:var(--gold);font-weight:700}.examples{margin:18px 0}.examples article{flex:1}.examples h3{font-size:19px;margin:4px 0 9px}.examples p{font-size:15px}.examples button{margin-top:16px;width:100%}
+summary{color:var(--gold);cursor:pointer;font-weight:700}details p{margin:12px 0 3px}
+a{color:var(--mint)}footer{font-size:11px;letter-spacing:.6px;color:#b8d4df;margin:19px 0}
+@media(max-width:850px){main{max-width:690px}.layout,.examples{display:block}.controls,.examples article{margin-top:15px}.card{padding:15px}.instrument{padding:10px!important}.numbers div{padding:8px 6px}.numbers b{font-size:clamp(14px,4vw,21px)}.row{flex-wrap:wrap}.actions button{font-size:14px;padding:9px}.chart{padding:12px}header{font-size:11px}.small{font-size:13px}}
+.lessonLinks{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0 0 16px;font-weight:700;font-size:15px}.lessonLinks a{min-height:40px;display:inline-flex;align-items:center;text-underline-offset:4px}.lessonLinks a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.intro{margin-bottom:4px}
+</style></head><body>
+<main><header><span><i></i>Motion Studies  /  27</span><b>Physics lab</b></header>
+<h1>Catch the line</h1>
+<p class="intro">The drone is climbing at 2 m/s. Can you bring it to a hover exactly six meters above its starting point?</p>
+<nav class="lessonLinks" aria-label="Explore Motion Studies"><a href="https://www.youtube.com/watch?v=avd6hKl2SEg" target="_blank" rel="noopener noreferrer">Watch the drone lesson ↗</a><a href="./#videos">All physics videos</a><a href="./">All labs</a></nav>
+<div class="layout">
+<section class="instrument card">
+<svg id="sky" viewBox="0 0 840 600" role="img" aria-label="A quadcopter beside a height scale in meters. The yellow line is six meters above launch."></svg>
+<div class="numbers"><div>Height<b id="height"></b></div><div>Velocity<b id="velocity"></b></div><div>Net force<b id="net"></b></div></div>
+<div class="flight"><div class="row"><span id="state"></span><output id="clock"></output></div>
+<input type="range" aria-label="Flight time" id="scrub" min="0" max="5000" value="1500" step="1">
+<div class="actions"><button id="play" class="primary">Play</button><button id="launch">From launch</button><button id="peak">At zero speed</button><button id="reset">Reset</button></div></div>
+<p class="small">Yellow dots mark half-second intervals. The green arrow shows velocity. Positive is up. Replay runs at half speed.</p>
+</section>
+<section class="card controls"><div class="kicker">01 &nbsp; / &nbsp; Predict</div>
+<h2>Will it stop?</h2>
+<p class="small">Right now, 10 N of thrust balances 10 N of weight. What happens if those forces stay equal?</p>
+<div class="actions"><button id="stop">Stops</button><button id="slow">Slows</button><button id="steady">Keeps climbing</button></div>
+<div id="feedback" role="status">Choose a prediction, then play the flight and watch the spacing of the dots.</div>
+<div class="block"><div class="kicker">02 &nbsp; / &nbsp; Experiment</div><h2>Plan your stop</h2>
+<label for="begin" class="row">Start slowing at <output id="startValue"></output></label>
+<input type="range" id="begin" min="3" max="6" step=".25" value="5">
+<label for="throttle" class="row">Thrust while slowing <output id="thrustValue"></output></label>
+<input type="range" id="throttle" min="7" max="9" step=".25" value="8">
+<p class="small">Start with 12 N for one second, then climb with 10 N. These controls change the last part of the flight.</p>
+<button id="restore" aria-pressed="true">Restore 10 N at zero speed ✓</button>
+<p id="result" class="small" aria-live="polite"></p>
+</div></section></div>
+<section class="card chart"><div class="kicker">03 &nbsp; / &nbsp; Read the graph</div>
+<h2>Height over time</h2><p id="annotation"></p>
+<svg id="plot" viewBox="0 0 820 235" role="img" aria-label="Height versus time, with a marker showing the current instant and the six-meter target."></svg>
+<p class="small">A straight rising line means constant upward speed. A horizontal stretch means a hover. A single horizontal tangent can also be the top of a turn.</p>
+</section>
+<div class="examples">
+<article class="card"><div class="kicker">Try 01</div><h3>Wait until six meters</h3><p>Reduce thrust when you reach the yellow line. Predict how far past it you will travel.</p><button id="late">Try a late stop</button></article>
+<article class="card"><div class="kicker">Try 02</div><h3>Leave the thrust low</h3><p>Bring the upward speed to zero. Is the drone going to stay there with only eight newtons of thrust?</p><button id="fall">Find the turning point</button></article>
+<article class="card"><div class="kicker">Try 03</div><h3>Use a gentler slowdown</h3><p>Use nine newtons of thrust. How early should you begin slowing to stop at six meters?</p><button id="gentle">Test 9 N</button></article>
+</div>
+<details class="card"><summary>Check your math and the model assumptions</summary>
+<p>Our drone has a mass of 1 kg. We round gravity to 10 m/s² and ignore drag, wind, control delay and changes in attitude. A real aircraft makes continual adjustments. The size of the drone and the apparent rotation speed are illustrative.</p>
+<p>Net force = thrust − weight. Acceleration = net force ÷ mass. With 8 N of thrust the acceleration is −2 m/s². The drone slows from 2 m/s to zero in one second. Its average velocity in that second is 1 m/s, so it travels one more meter. Start slowing at 5 m and restore 10 N at 6 m. With 9 N, begin at 4 m.</p>
+<p>During the ascent, the propellers give the air downward momentum. The air pushes upward on the drone. These forces act on different objects. When drawing the forces on the airborne drone alone, include its weight and thrust in this idealized example.</p>
+</details>
+<footer>Motion Studies &nbsp; / &nbsp; Newton’s laws in everyday life &nbsp; · &nbsp; <a href="https://bentlema.github.io/motion-labs/">More experiments</a> &nbsp; · &nbsp; <a href="https://www.khanacademy.org/">KhanAcademy.org</a></footer>
+</main><script>(function(){
+const rad=Math.PI/180
+const clamp=v=>Math.max(0,Math.min(1,v))
+const ink='#091e32',navy='#102c44',cream='#fff5db',yellow='#ffce42',mint='#69ebd2',
+  red='#ff463e',blue='#439bff',purple='#c997ff',green='#50e58a',orange='#ff9238',white='#ffffff'
+const seq=(n,f)=>Array.from({length:n},(_,j)=>f(j)).join('')
+const g=(x,y,s,k=1,a=0,opacity=1)=>'<g opacity="'+clamp(opacity)+'" transform="translate('+x+' '+y+') rotate('+a+') scale('+k+')">'+s+'</g>'
+const fade=(s,o)=>g(0,0,s,1,0,o)
+const p=(d,c='none',e='none',w=0)=>'<path d="'+d+'" fill="'+c+'" stroke="'+e+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'
+const l=(x,y,u,v,c,w=3)=>p('M'+x+' '+y+'L'+u+' '+v,'none',c,w)
+const r=(x,y,w,h,c,radius=0,e='none',sw=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+radius+'" fill="'+c+'" stroke="'+e+'" stroke-width="'+sw+'"/>'
+const d=(x,y,z,c,e='none',sw=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+z+'" fill="'+c+'" stroke="'+e+'" stroke-width="'+sw+'"/>'
+const text=(x,y,n,s,c=cream,anchor='middle',f='DejaVu Sans',weight=700)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-family="'+f+'" font-weight="'+weight+'" font-size="'+n+'" fill="'+c+'">'+String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</text>'
+function arrow(x,y,x2,y2,c,w=9){
+  const len=Math.hypot(x2-x,y2-y)
+  if(len<1)return ''
+  const k=Math.min(w,len/4),dx=len-2.2*k
+  return g(x,y,p('M0 '+(-k/2)+'H'+dx+'V'+(-1.3*k)+'L'+len+' 0L'+dx+' '+1.3*k+'V'+k/2+'H0Z',c,ink,Math.min(2,k/3)),1,Math.atan2(y2-y,x2-x)/rad)
+}
+const baseDefs='<defs><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#bef5ec"/><stop offset="1" stop-color="#368798"/></linearGradient><linearGradient id="enamel" x2="0" y2="1"><stop stop-color="#43ebc0"/><stop offset="1" stop-color="#008281"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#103653"/><stop offset=".66" stop-color="#357a94"/><stop offset="1" stop-color="#f7c489"/></linearGradient><pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 44V0H44" stroke="#638cb0" stroke-width="1.4" fill="none" opacity=".34"/></pattern></defs>'
+const sea='#57ceff',sun='#ffdb54'
+const ease=(u,lo=0,hi=1)=>{let t=clamp((u-lo)/(hi-lo));return t*t*(3-2*t)}
+const mono=(x,y,n,v,c=cream,a='middle')=>text(x,y,n,v,c,a,'DejaVu Sans Mono')
+const serif=(x,y,n,v,c=yellow,a='middle')=>text(x,y,n,v,c,a,'DejaVu Serif')
+function tag(x,y,copy,c=cream,n=24){
+ const w=copy.length*n*.61+n*1.2
+ return g(x,y,r(-w/2,-n*.87,w,n*1.57,ink,n*.28)+mono(0,n*.26,n,copy,c))
+}
+function panel(w,h){
+ return r(0,0,w,h,'#11344b')+p(seq(Math.ceil(w/44),i=>'M'+(i*44)+' 0V'+h)+seq(Math.ceil(h/44),i=>'M0 '+(i*44)+'H'+w),'none','#21485e',1.3)
+}
+const defs=baseDefs+'<defs><linearGradient id="shell"><stop stop-color="#95d8dc"/><stop offset=".25" stop-color="#fffbdc"/><stop offset=".60" stop-color="#fff5d3"/><stop offset=".98" stop-color="#c39778"/></linearGradient><linearGradient id="paint" x2="1" y2=".36"><stop stop-color="#ffb834"/><stop offset=".3" stop-color="#ff6739"/><stop offset="1" stop-color="#b42536"/></linearGradient><linearGradient id="air" x2="0" y2="1"><stop stop-color="#0c2b46"/><stop offset=".63" stop-color="#23628b"/><stop offset="1" stop-color="#6199ab"/></linearGradient><linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#0a2846"/><stop offset=".5" stop-color="#337e9d"/><stop offset=".88" stop-color="#ffb470"/><stop offset="1" stop-color="#ffd782"/></linearGradient><linearGradient id="wake" x2="0" y2="1"><stop stop-color="#fffbe0"/><stop offset=".4" stop-color="#ffca37"/><stop offset="1" stop-color="#ff5328"/></linearGradient></defs>'
+const shell='url(#shell)',paint='url(#paint)',teal='url(#enamel)',coral='#ff9282'
+const oval=(x,y,rx,ry,fill)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'"/>'
+function header(x,y,title,sub,s){
+ const n=s?Math.min(55,1130/title.length):Math.min(63,1150/title.length)
+ return serif(x,y,n,title)+text(x,y+(s?56:62),s?Math.min(34,1170/sub.length):Math.min(34,1230/sub.length),sub,cream)
+}
+
+// SI units. The height is a change in altitude measured from the launch position.
+function fly(t,{start=5,brake=8,restore=true,coast=false}={}){
+ const m=1,weight=10
+ const change=(start+1)/2,braking=10-brake
+ const end=change+2/braking
+ let h,speed,thrust,stage
+ if(t<1){h=t*t;speed=2*t;thrust=12;stage='Lift-off'}
+ else if(t<change||coast){h=2*t-1;speed=2;thrust=10;stage='Steady climb'}
+ else if(t<end||!restore){
+  const dt=t-change
+  h=start+2*dt-braking*dt*dt/2
+  speed=2-braking*dt;thrust=brake;stage=Math.abs(speed)<1e-7?'Turning point':speed>0?'Slowing':'Descending'
+ }else{h=start+2/braking;speed=0;thrust=10;stage='Hover'}
+ return {t,h,speed,thrust,weight,stage,net:thrust-weight,a:(thrust-weight)/m,change,end}
+}
+const dec=(v,n=1)=>(Math.abs(v)<.00001?0:v).toFixed(n).replace('-','−')
+
+const {drone,prop,project,droneDefs,clip}=(()=>{
+const droneDefs='<defs><linearGradient id="ceramic" x2=".22" y2="1"><stop stop-color="#fffefa"/><stop offset=".42" stop-color="#d3eeec"/><stop offset="1" stop-color="#69a4b8"/></linearGradient><linearGradient id="arm" x2="0" y2="1"><stop stop-color="#476681"/><stop offset=".5" stop-color="#1b3349"/><stop offset="1" stop-color="#091727"/></linearGradient><radialGradient id="lens"><stop stop-color="#42cdda"/><stop offset=".43" stop-color="#14456a"/><stop offset=".68" stop-color="#351c58"/><stop offset="1" stop-color="#071225"/></radialGradient><clipPath id="window"><rect width="840" height="600" rx="27"/></clipPath></defs>'
+const ceramic='url(#ceramic)',dark='url(#arm)',rad=Math.PI/180,orange='#ff6334'
+const clip=s=>'<g clip-path="url(#window)">'+s+'</g>'
+const flat=(x,y,z,s)=>'<g transform="translate('+x+' '+y+') scale(1 '+z+')">'+s+'</g>'
+// Project a rigid X airframe in an orbiting camera. +z is toward the viewer.
+function project(yaw,el){
+ const a=yaw*rad,b=el*rad,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(b),se=Math.sin(b)
+ return (x,y,z)=>[ca*x+sa*z,(ca*z-sa*x)*se+y*ce,(ca*z-sa*x)*ce-y*se]
+}
+function prop(x,y,e,angle,sgn,sweep=true){
+ const blade=p('M-6 -7Q30 -22 102 -10L115 -6L115 5Q92 12 43 7L-3 10Z',dark,ink,2.5)+p('M15 -10Q52 -20 106 -8Q42 -11 15 -5Z','#87aabb')+
+ p('M95 -11L110 -8L114 5L94 8Z',orange)+l(93,-9,93,7,cream,4)
+ const pair=g(0,0,blade,1,angle)+g(0,0,blade,1,angle+180)
+ const glow=fade(d(0,0,115,'#b5f8ff','#f1ffff',3),.15)+fade(p('M-111 -24A114 114 0 0 1 57 -98M111 24A114 114 0 0 1 -57 98','none','#e5ffff',3),.63)
+ let a=sweep?glow+fade(g(0,0,pair,1,-35*sgn),.16)+fade(g(0,0,pair,1,-17*sgn),.22):''
+ a+=pair+d(0,0,17,ink,'#526a77',2)+d(0,0,10,ceramic)+d(0,0,5,ink)
+ return flat(x,y,Math.max(.12,Math.sin(e*rad)),a)
+}
+function drone(time=0,yaw=-13,el=21,rps=1.5,sweep=true){
+ const projectHere=project(yaw,el),c=Math.cos(el*rad),s=Math.sin(el*rad)
+ const at=(x,y,z)=>projectHere(x,y,z).slice(0,2)
+ const poly=(xz,h)=>'M'+xz.map(([x,z])=>at(x,h,z).join(' ')).join('L')+'Z'
+ const edge=(a,b,color,w)=>l(...at(...a),...at(...b),color,w)
+ const feet=(i,j)=>edge([i*163,5,j*130],[i*184,89,j*130],ink,12)+edge([i*163,5,j*130],[i*184,85,j*130],'#8bafbc',5)+edge([i*184,89,j*130-12],[i*184,89,j*130+12],ink,11)
+ const corners=[[-1,-1],[1,-1],[-1,1],[1,1]].sort(([i,j],[k,b])=>projectHere(177*i,0,j*130)[2]-projectHere(177*k,0,b*130)[2])
+ let z='',blades=''
+ for(let [i,j] of corners){
+  const x=i*177,w=j*130,t=[x,0,w],u=[i*47,1,j*37]
+  const [tx,ty]=at(x,0,w),[ax,ay]=at(x,-39,w)
+  const motor=r(-22,-23*c,44,48*c,dark,8,ink,3)+r(-23,-15*c,46,16*c,orange,4)+oval(0,21*c,21,17*s+2,ink)+oval(0,-18*c,23,22*s+2,ceramic)+oval(0,-18*c,17,15*s+2,ink)+r(-6,-39*c,12,20*c,'#172434',2)
+  z+=feet(i,j)+edge(u,t,ink,31)+edge(u,t,ceramic,23)+edge([i*64,-4,j*50],[i*147,-4,j*108],white,6)+edge([i*124,0,j*91],[i*141,0,j*103],orange,25)+g(tx,ty,motor)
+  z+=d(...at(i*177,14,j*145),6,j>0?mint:'#f45d45',ink,2)
+  blades+=prop(ax,ay,el,time*360*rps*i*j+47*i-12*j,i*j,sweep)
+ }
+ const hull=[[-53,-103],[53,-103],[74,-54],[86,57],[56,104],[-56,104],[-86,57],[-74,-54]]
+ const lid=[[-45,-94],[45,-94],[65,-44],[75,57],[49,96],[-49,96],[-75,57],[-65,-44]]
+ z+=p(poly(hull,29),ink,ink,5)
+ const skin=(a,h,b,k,color)=>{
+  let ans=''
+  for(let i=0;i<a.length;i++){
+   const j=(i+1)%a.length,u=at(...[a[i][0],h,a[i][1]]),v=at(a[j][0],h,a[j][1])
+   if(v[0]<u[0])ans+=p('M'+[u,v,at(b[j][0],k,b[j][1]),at(b[i][0],k,b[i][1])].map(o=>o.join(' ')).join('L')+'Z',color,ink,2)
+  }return ans
+ }
+ z+=skin(hull,-12,hull,29,dark)+skin(lid,-37,hull,-12,ceramic)
+ z+=p(poly(lid,-37),ceramic,ink,3)
+ z+=p(poly([[-42,-93],[42,-93],[59,-49],[51,-24],[-51,-24],[-59,-49]],-38),paint,ink,2)
+ z+=p(poly([[-35,-17],[35,-17],[47,65],[24,85],[-24,85],[-47,65]],-38),'#eff7f0','#79aab8',2)
+ z+=seq(4,i=>edge([-26,-40,1+i*9],[26,-40,1+i*9],'#607f91',4))
+ z+=edge([-43,-22,101],[43,-22,101],ink,9)+edge([-31,-23,101],[31,-23,101],mint,5)
+ if(c>.05){
+  const [x,y]=at(0,37,95)
+  const cam=r(-38,-30,76,43,ink,11)+r(-39,-4,78,57,'#355471',14,ink,5)+r(-30,1,60,47,ink,9)+d(0,23,24,'#566f85','#081720',3)+d(0,23,19,'url(#lens)',ink,3)+d(-6,17,6,'#a9e7ff')+d(7,28,2,white)
+  z+=fade(flat(x,y,Math.max(.45,c),cam),Math.min(1,c*3))
+ }
+ return z+blades
+}
+;return {drone,prop,project,droneDefs,clip}})()
+
+const pine=(x,y,h,c)=>g(x,y,p('M0 -100L-18 -63L-10 -65L-26 -39L-16 -40L-35 -6L-4 -10V0H5V-10L33 -6L14 -41L25 -38L10 -66L18 -63Z',c),h/100)
+const skyline=p('M-200 410L25 309L94 342L168 280L194 288L259 232L352 319L423 298L545 372L674 241L815 339L940 278L1050 370V590H-200Z','#6599ad')+
+p('M-220 471L-46 328L10 353L155 191L243 274L267 271L424 400L637 311L709 281L760 244L911 378L970 288L1110 404V620H-220Z','#396988')+
+p('M-13 383L155 191L112 273L132 271L100 311L86 309Z M155 191L243 274L267 271L329 325L260 289L236 300L212 274L202 287L174 244L150 250L133 244Z M760 244L821 297L788 282L787 301L752 275L728 300L717 288L685 299Z','#fff2d7')+
+p('M151 216L141 266L172 253L211 315L188 309L247 374L126 323L79 351Z M755 280L794 344L694 356Z','#285577')+
+p('M-130 382Q60 358 190 389T510 396Q701 316 985 349V610H-130Z','#23617a')+
+p('M209 404L543 402Q407 420 451 430Q580 453 684 495L337 488Q513 446 363 430Q315 420 398 414Z','#93dacd')+
+p('M-150 359Q310 418 479 523Q600 416 1027 372V650H-150Z','#193d56')
+const trees=seq(26,i=>pine(-155+i*47,448+82*Math.sin(i*.24),48+(i*39)%65,'#143c4a'))
+const floor=p('M-160 434Q210 489 435 503T1040 426V680H-160Z','#44817b')+
+ p('M-150 470Q410 585 1040 467V670H-150Z','#86b660')+p('M-120 522Q225 471 960 579V660H-120Z','#4a996b')+
+ p('M-80 537Q249 624 924 529V660H-80Z','#246451')
+const cloud=p('M-123 6Q-104 -3 -73 -5Q-53 -25 -23 -17Q12 -63 53 -18Q87 -23 108 -.5L134 5Z','#ffe5bd')
+function valley(t,pan=0,sun=1){
+ return r(0,0,840,600,'url(#dawn)')+fade(d(661-pan*6,141,94,'#ffd9a2'),.11)+d(661-pan*6,141,65,'#fff3c6')+
+ fade(g(148+11*Math.sin(.27*t)-pan*29,138,cloud,.84)+g(710+18*Math.sin(.14*t)-pan*21,183,cloud,.74)+g(348+11*Math.sin(.2*t)-pan*28,68,cloud,.35),.56)
+ +g(-33*pan,0,skyline)+g(-53*pan,0,trees+floor)+g(-60*pan,0,pine(61,508,216,'#173c42')+pine(17,496,142,'#2b5952')+pine(799,485,147,'#153e47')+pine(848,489,195,'#254d53'))
+}
+function grass(t,bend=1){
+ return seq(26,i=>{
+ const x=14+33*i,h=38+(i*17)%42+18*Math.sin(i*1.39),s=(x<420?-1:1)*bend*(19+9*Math.sin(i*.6+t*7))
+ return g(x,606,p('M-9 0Q-8 -17 '+(s-13)+' '+(-h*.75)+'Q-4 -23 0 -14Q0 -42 '+s+' '+(-h)+'Q6 -30 5 -8Q13 -24 '+(s+23)+' '+(-h*.82)+'L11 0Z',['#123b39','#1b5849','#338860'][i%3]))
+ })
+}
+function pad(x,y,k=1){
+ return g(x,y,oval(0,10,161,31,ink)+oval(0,0,161,32,'#668793')+oval(0,0,143,27,yellow)+oval(0,0,133,24,'#294354')+
+ p('M-36 -17H-21V-4H21V-17H36V17H21V4H-21V17H-36Z',cream),k)
+}
+function stream(t,x,y,w,h,count=5,c=sea){
+ let z=''
+ for(let j=0;j<count;j++){
+  const q=(j/(count-1)-.5),v=(t*1.65+j*.37)%1,b=x+q*w
+  z+=fade(p('M'+b+' '+y+'q'+q*13+' '+h*.7+' '+q*69+' '+h,'none',c,2.7),.36)
+  z+=fade(g(b+q*46*v*v*v,y+v*h,p('M-6 -18L0 -11L6 -18L0 1Z',c)+l(0,-39,0,-13,c,3),1,-q*v*23),Math.min(1,6*v,6*(1-v)))
+ }
+ return z
+}
+
+
+
+
+
+function field(t,flight,params={},scale=63,base=496,dt=.5,first=0,labels=true){
+ const y=h=>base-h*scale,Y=y(flight.h),X=402
+ let scene=valley(t,.18)+fade(r(0,0,840,600,'#092137'),.16)
+ if(y(0)<535)scene+=pad(X,y(0)+42,.75)
+ const ruler=r(18,18,123,557,ink,15)+l(116,27,116,558,'#466a7b',4)
+ scene+=ruler
+ for(let k=0;k<81;k++){
+  let h=k/10,v=y(h)
+  if(v<34||v>554)continue
+  const bold=k%10===0,half=k%5===0
+  if(!bold&&!half&&scale<90)continue
+  const c=k===60?yellow:k===50&&scale>180?mint:cream
+  scene+=l(bold?83:half?97:106,v,121,v,c,bold?4:2.5)
+  if(bold||half&&scale>155)scene+=mono(73,v+8,bold?25:21,bold?h.toFixed(0):h.toFixed(1),c,'end')
+  if(bold)scene+=fade(l(141,v,825,v,c,2),.18)
+ }
+ const target=y(6)
+ if(target>=29&&target<=560){
+  scene+=l(116,target,825,target,ink,10)+l(116,target,825,target,yellow,6)
+  if(labels)scene+=tag(691,target+1,'6 m',yellow,27)
+ }
+ if(scale>170&&y(5)>100&&y(5)<550)scene+=fade(l(137,y(5),815,y(5),mint,3),.75)
+ for(let q=first;q<=flight.t+.00001;q+=dt){
+  const b=fly(q,params),v=y(b.h)
+  if(v>549||v<28)continue
+  scene+=d(185,v,8.5,yellow,ink,3)
+ }
+ const k=.37+.22*E(scale,100,219)
+ scene+=l(143,Y,230,Y,ink,9)+l(143,Y,230,Y,cream,4)
+ scene+=g(X,Y,drone(t,-12,15),k)
+ if(Math.abs(flight.speed)>.025){
+  const v=flight.speed*42
+  scene+=arrow(609,Y+v*.45,609,Y-v*.55,mint,14)
+ }
+ if(labels){
+  scene+=tag(693,506,dec(flight.speed,2)+' m/s',mint,24)+tag(693,457,'VELOCITY',cream,19)
+  scene+=tag(395,551,dec(flight.t,2)+' s   '+dec(flight.h,2)+' m',cream,25)
+ }
+ return scene
+}
+function same(t,u){
+ let s=panel(840,600)+l(420,40,420,570,'#577284',2)
+ for(let j=0;j<2;j++){
+  const x=210+420*j,Y=307+j*(115-220*u)
+  s+=tag(x,50,j?'CLIMB':'HOVER',yellow,29)+tag(x,552,j?'2 m/s':'0 m/s',mint,30)
+  s+=seq(6,i=>fade(l(x-174,148+58*i,x+174,148+58*i,cream,2),.22))
+  s+=g(x,Y,drone(t,10,15),.44)+arrow(x,Y-48,x,Y-126,mint,13)+arrow(x,Y+50,x,Y+128,coral,13)
+ }
+ return s
+}
+function onPad(id,u,t){
+ let s=valley(t,(id-21+u)*.37)+pad(410,481,1.51)
+ const f=id===24?E(u,.1,.97):0
+ s+=g(410,396,drone(t,-14,11,id===24?.35+.8*f:.21,false),.77)
+ if(id===21)return s+tag(420,86,'FROM REST  →  6 m',yellow,32)+grass(t,.12)
+ if(id===22)return s+tag(410,74,'g ≈ 10 m/s²',cream,34)+arrow(410,136,410,285,coral,20)
+ if(id===23)return s+tag(408,81,'1 kg  ×  10 m/s²',cream,32)+tag(409,161,'10 N',coral,43)+arrow(413,206,413,298,coral,19)
+ const thrust=Math.round(8*f)
+ return s+g(420,137,r(-363,-108,726,207,ink,19)+
+  [thrust,10-thrust,10].map((v,j)=>g(-229+229*j,0,
+   text(0,-53,27,['Thrust','Pad','Weight'][j],[mint,yellow,coral][j])+
+   mono(0,4,38,v+' N')+r(-80,34,160,13,'#344459',6)+r(-80,34,16*v,13,[mint,yellow,coral][j],6))).join('')+text(-113,0,38,'+')+text(115,0,38,'='))
+}
+function real(id,u,t){
+ if(id===44)return panel(840,600)+g(402,341-84*u,drone(t,-16,15),.61)+arrow(412,243,412,49,mint,17)+tag(622,133,'THRUST',mint,26)+arrow(310,407,310,546,coral,16)+arrow(537,407,537,462,sea,16)+tag(163,474,'WEIGHT',coral)+tag(661,440,'DRAG',sea)
+ let deviation=68*Math.sin(u*Math.PI*2.5)*Math.sin(u*Math.PI)**2
+ return valley(t)+l(0,307,840,307,yellow,5)+g(420,307+deviation,drone(t,-16+12*u,17),.78)+tag(420,75,'HEIGHT FEEDBACK',yellow,27)+tag(420,492,'Small corrections',cream,28)+grass(t)
+}
+
+const E=ease;
+const $=key=>document.getElementById(key)
+const put=(id,value)=>{$(id).textContent=value}
+const toggle=(id,flag)=>$(id).setAttribute('aria-pressed',String(flag))
+let reveal=false,t=1.5,restore=true,request=null,running=false,chosen='',last=0
+const config=()=>({start:+$('begin').value,brake:+$('throttle').value,restore})
+const limit=()=>fly(0,config()).end+1
+function graph(o,m){
+ const end=m.end+1,X=u=>62+722*u/end,Y=h=>194-20*h
+ let s=''
+ for(const h of [0,2,4,6,8]){
+  const c=h===6?yellow:'#a7c4d3'
+  s+=mono(46,Y(h)+6,19,h+'',c,'end')+l(62,Y(h),784,Y(h),h===6?c:'#355872',h===6?3:1.5)
+ }
+ for(let i=0;i<=end+.00001;i++)s+=mono(X(i),222,18,i+' s',cream)
+ s+=text(26,16,17,'m',cream)
+ const points=Array.from({length:151},(_,i)=>end*i/150).concat([m.change,m.end,1,t]).filter(x=>reveal||x<=t).sort((a,b)=>a-b)
+ const path='M'+points.map(v=>X(v)+' '+Y(fly(v,o).h)).join('L')
+ s+=p(path,'none',mint,5)
+ for(let v of [1,m.change,m.end])if(reveal||v<=t)s+=d(X(v),Y(fly(v,o).h),6,mint,ink,2)
+ return s+l(X(t),14,X(t),194,cream,2)+d(X(t),Y(m.h),10,yellow,ink,4)
+}
+function draw(){
+ const o=config(),m=fly(t,o),final=fly(m.end,o),error=final.h-6
+ $('sky').innerHTML=defs+droneDefs+clip(field(t,m,o,55,508,.5,0,false)+tag(703,178,'6 m',yellow,30)+tag(620,555,'THRUST  '+dec(m.thrust,2)+' N',mint,25))
+ put('height',dec(m.h,2)+' m');put('velocity',dec(m.speed,2)+' m/s')
+ put('net',(m.net>0?'+':'')+dec(m.net,2)+' N')
+ put('state',m.stage);put('clock',dec(t,2)+' s')
+ put('startValue',dec(o.start,2)+' m');put('thrustValue',dec(o.brake,2)+' N')
+ put('play',running?'Pause':t>=limit()-.00001?'Replay':'Play')
+ $('scrub').max=Math.ceil(limit()*1000);$('scrub').value=Math.round(1000*t)
+ toggle('restore',restore)
+ put('restore',restore?'Restore 10 N at zero speed ✓':'Keep lower thrust at zero speed')
+ put('result',t<m.end?'Watch what happens as the vertical speed reaches zero.':(restore?'Holding at ':'Peak at ')+dec(final.h,2)+' m. '+(Math.abs(error)<.0001?(restore?'On target!':'On target for an instant only.'):(dec(Math.abs(error),2)+' m '+(error>0?'above':'below')+' the line.')))
+ $('plot').innerHTML=graph(o,m)
+ put('annotation',!reveal?'Make a prediction or press Play to reveal the rest of the flight.':m.t<1?'The slope gets steeper as the drone speeds up.':m.t<m.change?'Equal forces keep the same upward speed.':m.t<m.end?'The drone is still rising as its speed decreases.':restore?'Zero speed and zero net force. The height stays constant.':'The downward net force continues after the drone stops rising.')
+}
+function pause(){running=false;if(request!==null)cancelAnimationFrame(request);request=null}
+function step(now){
+ if(!running)return
+ t=Math.min(limit(),t+Math.max(0,now-last)/2000)
+ last=now
+ if(t>=limit())pause()
+ else request=requestAnimationFrame(step)
+ draw()
+}
+function play(){reveal=true;pause();if(t>=limit()-.00001)t=0;running=true;last=performance.now();request=requestAnimationFrame(step);draw()}
+$('play').onclick=()=>{if(running){pause();draw()}else play()}
+$('launch').onclick=()=>{t=0;play()}
+$('scrub').oninput=()=>{reveal=true;pause();t=Math.min(limit(),+$('scrub').value/1000);draw()}
+$('peak').onclick=()=>{reveal=true;pause();t=fly(0,config()).end;draw()}
+function answer(a){
+ chosen=a;reveal=!!a
+ for(let k of ['stop','slow','steady'])toggle(k,a===k)
+ put('feedback',a===''?'Choose a prediction, then play the flight and watch the spacing of the dots.':(a==='steady'?'Yes! ':'Look at the dots. ')+'At 10 N the speed stays at 2 m/s. Each half second adds one meter until thrust changes.')
+}
+for(let k of ['stop','slow','steady'])$(k).onclick=()=>{pause();t=1.5;answer(k);draw()}
+for(let k of ['begin','throttle'])$(k).oninput=()=>{pause();t=1.5;draw()}
+$('restore').onclick=()=>{pause();restore=!restore;draw()}
+function preset(start,brake,hold,run){
+ pause();$('begin').value=start;$('throttle').value=brake;restore=hold;t=1.5;answer('');draw()
+ if(run){if($('sky').scrollIntoView)$('sky').scrollIntoView({block:'start'});play()}
+}
+$('reset').onclick=()=>preset(5,8,true,false)
+$('late').onclick=()=>preset(6,8,true,true)
+$('fall').onclick=()=>preset(5,8,false,true)
+$('gentle').onclick=()=>preset(5,9,true,true)
+draw()
+
+})()</script></body></html>
