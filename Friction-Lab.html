@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friction Lab</title>
+<style>
+:root{--bg:#0b1826;--panel:#122536;--text:#f5f8fa;--soft:#b9c9d4;--force:#ffa24a;--vel:#5db8ff;--net:#62e6c0;--line:#33506a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,sans-serif}
+main,header,footer{max-width:960px;margin:auto;padding:20px 16px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 8px}
+h2{font-size:25px;margin:0 0 4px}
+p{margin:6px 0 12px}
+a{color:var(--vel)}
+section{background:var(--panel);border-radius:16px;padding:20px 16px;margin:0 0 22px}
+svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}
+svg text{fill:var(--text);font:600 20px system-ui,sans-serif}
+label{display:block;margin:14px 0 0;font-weight:600}
+input[type=range]{width:100%;height:32px;accent-color:var(--force)}
+.out{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:20px;font-weight:700;margin:12px 0 0}
+.force{color:var(--force)}.net{color:var(--net)}.vel{color:var(--vel)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:600 17px system-ui,sans-serif;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--net)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--vel);outline-offset:2px}
+@media(max-width:600px){svg text{font-size:27px}}
+details{border-top:1px solid var(--line);padding:10px 0 0;margin:12px 0 0}
+summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+<h1>Friction Lab</h1>
+<p>Static friction matches your pull, up to a limit. Once things slide, kinetic friction takes over. Try to catch the gap between the two.</p>
+</header>
+<main>
+<section aria-labelledby="h1a">
+<h2 id="h1a">1. The sled that needs a nudge</h2>
+<p>Choose a surface and a load, set a steady pull, and see whether the sled moves. If it stays put, give it a nudge.</p>
+<div class="choices" id="surfaces"></div>
+<svg id="sled" viewBox="0 0 900 270" role="img" aria-label="A loaded sled with the pull and friction forces"></svg>
+<label for="load">Sled and load: <span id="loadV"></span></label>
+<input id="load" type="range" min="20" max="200" step="10" value="100">
+<label for="pull">Pull: <span id="pullV"></span></label>
+<input id="pull" type="range" min="0" max="1200" step="5" value="120">
+<div class="choices"><button id="nudge" type="button">Give it a nudge</button><button id="stop" type="button">Stop the sled</button></div>
+<div class="out" aria-live="polite"><span class="force" id="fric"></span><span class="net" id="acc"></span><span id="state"></span></div>
+<div class="out"><span class="vel" id="speed"></span><span id="limits"></span></div>
+<details><summary>Which pulls can keep a 100 kg sled moving on wet snow, but can't start it?</summary><p>Anything above about 98 N and up to about 137 N. That range runs from kinetic friction, 0.10 × 981 N, to the static limit, 0.14 × 981 N.</p></details>
+</section>
+<section aria-labelledby="h2a">
+<h2 id="h2a">2. Push down or pull up?</h2>
+<p>The same 100 kg sled stands on a wooden floor, with a static coefficient of 0.5. Change the angle and find the smallest force that breaks it loose.</p>
+<svg id="tilt" viewBox="0 0 900 300" role="img" aria-label="An angled force on the sled and how hard the floor presses back"></svg>
+<label for="angle">Angle: <span id="angleV"></span></label>
+<input id="angle" type="range" min="-50" max="60" step="1" value="30">
+<div class="out" aria-live="polite"><span class="force" id="need"></span><span class="net" id="floor"></span></div>
+<details><summary>What is the best angle?</summary><p>About 27° up, where it takes about 439 N. The tangent of the best angle equals the coefficient, 0.5. Pull more steeply and too little of your force points forward.</p></details>
+</section>
+<section aria-labelledby="h3a">
+<h2 id="h3a">3. Gripping or skidding?</h2>
+<p>Two cars brake on a level road. One keeps its tires gripping. The other locks its wheels and skids. This simple model leaves out reaction time and air drag.</p>
+<svg id="cars" viewBox="0 0 900 230" role="img" aria-label="Stopping distances for a gripping car and a skidding car"></svg>
+<label for="kmh">Speed: <span id="kmhV"></span></label>
+<input id="kmh" type="range" min="20" max="130" step="1" value="72">
+<label for="grip">Gripping coefficient: <span id="gripV"></span></label>
+<input id="grip" type="range" min="0.1" max="1" step="0.05" value="1">
+<label for="skid">Skidding coefficient: <span id="skidV"></span></label>
+<input id="skid" type="range" min="0.05" max="1" step="0.05" value="0.7">
+<div class="out" aria-live="polite"><span class="net" id="gripD"></span><span class="force" id="skidD"></span></div>
+<details><summary>What happens to the stopping distance at twice the speed?</summary><p>It gets four times as long, because the distance grows with the square of the speed.</p></details>
+</section>
+</main>
+<footer>
+<p><a href="https://www.youtube.com/watch?v=kZ9MKB-XG5Q">Watch the lesson</a> · <a href="https://bentlema.github.io/motion-labs/#videos">Watch the series</a> · <a href="https://www.youtube.com/channel/UCA1CpVTuWs03Xlc-2wj1cBA?sub_confirmation=1">Subscribe on YouTube</a></p>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (n, d = 0) => n.toLocaleString("en-US", {maximumFractionDigits: d, minimumFractionDigits: d});
+function arrow(x, y, dx, dy, color, w = 7) {
+  const L = Math.hypot(dx, dy);
+  if (L < 4) return "";
+  const u = dx / L, v = dy / L, h = Math.min(L * .6, w * 4.4), s = h * .36, ex = x + dx, ey = y + dy;
+  const bx = ex - u * h, by = ey - v * h;
+  return `<path d="M${x} ${y}L${ex - u * h * .7} ${ey - v * h * .7}" stroke="${color}" stroke-width="${w}"/>` +
+    `<path d="M${ex} ${ey}L${bx - v * s} ${by + u * s}L${bx + v * s} ${by - u * s}Z" fill="${color}"/>`;
+}
+const F = "var(--force)", N = "var(--net)", G = 9.81;
+const surfaces = {
+  "Waxed wood on wet snow": [.14, .10, "#dfe9f0"],
+  "Wood on wood": [.5, .3, "#8a6a48"],
+  "Rubber on dry concrete": [1, .7, "#8b9299"],
+  "Rubber on wet concrete": [.7, .5, "#5f6b75"]};
+let surface = "Waxed wood on wet snow", v = 0, x = 0, last = 0;
+
+function forces() {
+  const m = +$("load").value, P = +$("pull").value, [s, k] = surfaces[surface], n = m * G;
+  const moving = v > 0 || P > s * n;
+  const f = moving ? k * n : P;
+  return {m, P, f, a: (P - f) / m, most: s * n, slide: k * n, moving};
+}
+function sled() {
+  const q = forces(), k = .2, ground = surfaces[surface][2];
+  $("loadV").textContent = fmt(q.m) + " kg";
+  $("pullV").textContent = fmt(q.P) + " N";
+  const h = 40 + q.m * .4;
+  let marks = "";
+  for (let i = -1; i < 11; i++) marks += `<path d="M${i * 100 + 100 - (x * 60) % 100} 200v14" stroke="#0b1826" stroke-width="4"/>`;
+  $("sled").innerHTML = `<rect x="0" y="200" width="900" height="70" fill="${ground}"/>${marks}` +
+    `<rect x="340" y="${176 - h}" width="190" height="${h}" rx="8" fill="#a9793f"/>` +
+    `<path d="M320 178H560M320 196H555q30 0 40-34M350 178v18M520 178v18" fill="none" stroke="#e8cfa0" stroke-width="7"/>` +
+    arrow(595, 150, q.P * k, 0, F) + arrow(315, 190, -q.f * k, 0, F) +
+    (q.P ? `<text x="600" y="128">Pull ${fmt(q.P)} N</text>` : "") +
+    (q.f ? `<text x="310" y="168" text-anchor="end">Friction ${fmt(q.f)} N</text>` : "");
+  $("fric").textContent = `Friction: ${fmt(q.f)} N`;
+  $("acc").textContent = `Acceleration: ${fmt(q.a, 2).replace("-", "\u2212")} m/s²`;
+  $("state").textContent = !q.moving ? "The sled stays put." : q.a > .005 ? "The sled speeds up." : q.a < -.005 ? "The sled slows down." : "The sled keeps a steady speed.";
+  $("speed").textContent = `Speed: ${fmt(v, 1)} m/s`;
+  $("limits").textContent = `To start: ${fmt(q.most)} N · To keep sliding: ${fmt(q.slide)} N`;
+  $("surfaces").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.textContent === surface));
+}
+function tick(now) {
+  const dt = Math.min(.05, (now - last) / 1000), q = forces();
+  last = now;
+  if (q.moving) {
+    v = Math.min(15, Math.max(0, v + q.a * dt));
+    x += v * dt;
+    sled();
+  }
+  requestAnimationFrame(tick);
+}
+Object.keys(surfaces).forEach(n => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = n; b.onclick = () => { surface = n; v = 0; sled(); };
+  $("surfaces").append(b);
+});
+$("nudge").onclick = () => { v = Math.max(v, .5); sled(); };
+$("stop").onclick = () => { $("pull").value = 0; v = 0; sled(); };
+$("load").oninput = $("pull").oninput = sled;
+
+function tilt() {
+  const d = +$("angle").value, r = d * Math.PI / 180, mu = .5, W = 100 * G;
+  const need = mu * W / (Math.cos(r) + mu * Math.sin(r)), n = W - need * Math.sin(r), k = .16;
+  const L = need * k, dx = L * Math.cos(r), dy = -L * Math.sin(r);
+  $("angleV").textContent = d === 0 ? "level" : `${Math.abs(d)}° ${d > 0 ? "up, pulling on a rope" : "down, pushing on a handle"}`;
+  const at = d < 0 ? [335 - dx, 170 - dy] : [560, 170];
+  $("tilt").innerHTML = `<rect x="0" y="230" width="900" height="70" fill="#8a6a48"/>` +
+    `<rect x="340" y="130" width="190" height="78" rx="8" fill="#a9793f"/>` +
+    `<path d="M320 210H560M320 228H555q30 0 40-34M350 210v18M520 210v18" fill="none" stroke="#e8cfa0" stroke-width="7"/>` +
+    arrow(at[0], at[1], dx, dy, F) + arrow(435, 228, 0, -n * .13, N);
+  $("need").textContent = `Force to break loose: ${fmt(need)} N`;
+  $("floor").textContent = `Floor presses back: ${fmt(n)} N`;
+}
+$("angle").oninput = tilt;
+
+function cars() {
+  const s = +$("kmh").value, g = +$("grip").value;
+  if (+$("skid").value > g) $("skid").value = g;
+  const k = +$("skid").value, u = s / 3.6, A = u * u / (2 * g * G), B = u * u / (2 * k * G);
+  $("kmhV").textContent = s + " km/h"; $("gripV").textContent = fmt(g, 2); $("skidV").textContent = fmt(k, 2);
+  const bar = (y, d, c, t) => `<text x="30" y="${y - 14}">${t}: ${fmt(d)} m</text><rect x="30" y="${y}" width="${840 * d / Math.max(A, B)}" height="36" rx="8" fill="${c}"/>`;
+  $("cars").innerHTML = bar(50, A, "#62e6c0", "Gripping") + bar(150, B, "#ffa24a", "Skidding");
+  $("gripD").textContent = `Gripping: ${fmt(A)} m`;
+  $("skidD").textContent = `Skidding: ${fmt(B)} m`;
+}
+["kmh", "grip", "skid"].forEach(id => $(id).oninput = cars);
+sled(); tilt(); cars(); requestAnimationFrame(t => { last = t; tick(t); });
+</script>
+</body>
+</html>
