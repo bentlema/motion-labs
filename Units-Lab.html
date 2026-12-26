@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Units Lab: Cancel the Units</title>
+<style>
+:root{--bg:#0b1826;--panel:#122536;--text:#f5f8fa;--soft:#b9c9d4;--force:#ffa24a;--vel:#5db8ff;--net:#62e6c0;--line:#33506a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,sans-serif}
+main,header,footer{max-width:960px;margin:auto;padding:20px 16px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 8px}
+h2{font-size:25px;margin:0 0 4px}
+p{margin:6px 0 12px}
+a{color:var(--vel)}
+section{background:var(--panel);border-radius:16px;padding:20px 16px;margin:0 0 22px}
+svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}
+svg text{fill:var(--text);font:600 20px system-ui,sans-serif}
+label{display:block;margin:14px 0 0;font-weight:600}
+input[type=range]{width:100%;height:32px;accent-color:var(--force)}
+.out{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:20px;font-weight:700;margin:12px 0 0}
+.force{color:var(--force)}.net{color:var(--net)}.vel{color:var(--vel)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:600 17px system-ui,sans-serif;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--net)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--vel);outline-offset:2px}
+@media(max-width:600px){svg text{font-size:27px}}
+details{border-top:1px solid var(--line);padding:10px 0 0;margin:12px 0 0}
+summary{cursor:pointer;font-weight:600}
+svg+svg{margin-top:8px}
+button:disabled{opacity:.45;cursor:default}
+.big{font-size:20px;font-weight:700}
+.soft{color:var(--soft)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-height:104px;background:var(--bg);border-radius:10px;padding:14px;font-size:22px;font-weight:700}
+.piece{font:inherit;padding:8px 12px}
+span.piece{padding:8px 4px}
+.frac{display:inline-grid;text-align:center}
+.frac span{padding:2px 6px}
+.frac span:first-child{border-bottom:3px solid currentColor}
+s{color:var(--soft);text-decoration:line-through 3px var(--force)}
+input[type=number],input[type=search],select{font:inherit;width:100%;max-width:340px;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px}
+select:focus-visible{outline:3px solid var(--vel);outline-offset:2px}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin:16px 0 0}
+article{background:var(--bg);border-radius:10px;padding:14px}
+article[hidden]{display:none}
+article p{margin:6px 0 0}
+h3{font-size:18px;margin:0 0 4px}
+</style>
+</head>
+<body>
+<header>
+<h1>Cancel the Units</h1>
+<p>Units behave like factors in a fraction. Put the right ones above and below the line, and the ones you don't want cancel out.</p>
+</header>
+<main>
+<section aria-labelledby="h1a">
+<h2 id="h1a">1. Build the conversion</h2>
+<p>Every card below equals 1, because its top and bottom are the same amount. Multiply by cards until only the unit you want is left. Press a card in your chain to take it out again.</p>
+<div class="choices" id="puzzles"></div>
+<div class="chain" id="chain"></div>
+<div class="out" aria-live="polite"><span class="force" id="now"></span><span id="goal"></span></div>
+<p id="say"></p>
+<p><b>Multiply by:</b></p>
+<div class="choices" id="cards"></div>
+<div class="choices"><button id="undo" type="button">Undo</button><button id="clear" type="button">Start over</button></div>
+<details><summary>How do you choose which way up a card goes?</summary><p>Look at the unit you want to remove. If it is on top, pick the card that has it on the bottom. If it is on the bottom, pick the card that has it on top.</p></details>
+<details><summary>Why do square meters need the same card twice?</summary><p>A square meter is a meter times a meter, so there are two meters to cancel. That is why 1 m² is 10,000 cm² and not 100 cm².</p></details>
+</section>
+<section aria-labelledby="h2a">
+<h2 id="h2a">2. Multiply or divide?</h2>
+<p>You forgot the formula, but you know the unit the answer needs. Which combination could be right?</p>
+<div class="choices" id="asks"></div>
+<p id="ask" class="big"></p>
+<div class="choices" id="tries"></div>
+<div class="out" aria-live="polite"><span id="check"></span></div>
+<details><summary>Can matching units prove a formula is right?</summary><p>No. They can only rule out wrong ones. Kinetic energy is ½mv², and the units look the same if you forget the ½.</p></details>
+</section>
+<section aria-labelledby="h3a">
+<h2 id="h3a">3. Quick converter</h2>
+<label for="num">Amount</label>
+<input id="num" type="number" step="any" value="72">
+<label for="unit">Convert</label>
+<select id="unit"></select>
+<div class="out" aria-live="polite"><span class="net" id="conv"></span></div>
+</section>
+<section aria-labelledby="h4a">
+<h2 id="h4a">4. Formula sheet</h2>
+<p>The formulas from the lesson, each with a worked example.</p>
+<label for="find">Search</label>
+<input id="find" type="search" placeholder="force, wheel, energy…">
+<div class="sheet" id="sheet"></div>
+<p id="none" hidden>No formula matches that. Try a shorter word.</p>
+</section>
+</main>
+<footer>
+<p><a href="https://www.youtube.com/watch?v=lVuVNLAZK1M">Watch the lesson</a> · <a href="https://bentlema.github.io/motion-labs/">All labs</a> · <a href="https://bentlema.github.io/motion-labs/#videos">Watch the series</a> · <a href="https://www.youtube.com/channel/UCA1CpVTuWs03Xlc-2wj1cBA?sub_confirmation=1">Subscribe on YouTube</a></p>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (n, d = 0) => n.toLocaleString("en-US", {maximumFractionDigits: d, minimumFractionDigits: d});
+// A quantity is a number with units above and below the line.
+const flip = c => ({n: c.d, top: c.bot, d: c.n, bot: c.top});
+const card = (n, top, d, bot) => ({n, top: [top], d, bot: [bot]});
+const KM = card(1000, "m", 1, "km"), HR = card(3600, "s", 1, "h"), CM = card(100, "cm", 1, "m"), KG = card(1000, "g", 1, "kg"),
+  MIN = card(60, "s", 1, "min"), REV = card(2 * Math.PI, "rad", 1, "turn");
+const puzzles = {
+  "Meters": {n: 150, top: ["cm"], bot: [], want: [["m"], []], cards: [CM, KM]},
+  "Car speed": {n: 72, top: ["km"], bot: ["h"], want: [["m"], ["s"]], cards: [KM, HR, CM]},
+  "Runner": {n: 10, top: ["m"], bot: ["s"], want: [["km"], ["h"]], cards: [KM, HR, MIN]},
+  "Wheel spin": {n: 120, top: ["turn"], bot: ["min"], want: [["rad"], ["s"]], cards: [REV, MIN, HR]},
+  "Density": {n: 1, top: ["g"], bot: ["cm", "cm", "cm"], want: [["kg"], ["m", "m", "m"]], cards: [KG, CM]},
+  "Floor area": {n: 3, top: ["m", "m"], bot: [], want: [["cm", "cm"], []], cards: [CM, KM]}};
+let puzzle = "Car speed", chain = [];
+const show = n => n > 6.28 && n < 6.29 ? "2π" : fmt(n, 0);
+const num = n => Number(n.toPrecision(4)).toLocaleString("en-US", {maximumFractionDigits: 8});
+const power = u => [...new Set(u)].map(x => x + ["", "", "²", "³", "⁴", "⁵", "⁶", "⁷", "⁸", "⁹"][u.filter(y => y === x).length]).join("·");
+const unit = (t, b) => (power(t) || (b.length ? "1" : "")) + (b.length ? "/" + power(b) : "");
+function solve() {
+  const p = puzzles[puzzle], parts = [{n: p.n, top: p.top, d: 1, bot: p.bot}, ...chain];
+  const tops = [], bots = [];
+  parts.forEach((c, i) => { c.top.forEach((u, j) => tops.push({u, k: i + "t" + j})); c.bot.forEach((u, j) => bots.push({u, k: i + "b" + j})); });
+  const gone = new Set();
+  tops.forEach(t => { const b = bots.find(b => b.u === t.u && !gone.has(b.k)); if (b) { gone.add(t.k); gone.add(b.k); } });
+  const left = a => a.filter(x => !gone.has(x.k)).map(x => x.u);
+  return {p, parts, gone, top: left(tops), bot: left(bots), n: parts.reduce((v, c) => v * c.n / c.d, 1)};
+}
+const same = (a, b) => [...a].sort().join() === [...b].sort().join();
+const speak = c => `${show(c.n)} ${c.top[0]} over ${show(c.d)} ${c.bot[0]}`;
+const face = (top, bot) => `<span class="frac"><span>${top}</span><span>${bot}</span></span>`;
+function build() {
+  const s = solve(), units = (i, side, list) => list.map((u, j) => s.gone.has(i + side + j) ? `<s>${u}</s>` : u).join(" · ");
+  $("chain").innerHTML = "";
+  s.parts.forEach((c, i) => {
+    const top = show(c.n) + " " + units(i, "t", c.top), bot = i ? show(c.d) + " " + units(i, "b", c.bot) : units(i, "b", c.bot);
+    const e = document.createElement(i ? "button" : "span");
+    e.className = "piece";
+    e.innerHTML = bot ? face(top, bot) : top;
+    if (i) { e.type = "button"; e.setAttribute("aria-label", "Take out " + speak(c)); e.onclick = () => { chain.splice(i - 1, 1); build(); }; $("chain").append("×"); }
+    $("chain").append(e);
+  });
+  const won = same(s.top, s.p.want[0]) && same(s.bot, s.p.want[1]);
+  $("now").textContent = `= ${num(s.n)} ${unit(s.top, s.bot)}`;
+  $("goal").textContent = `Goal: ${unit(...s.p.want)}`;
+  $("say").textContent = won ? `Done! ${num(s.p.n)} ${unit(s.p.top, s.p.bot)} is ${Math.abs(s.n / Number(s.n.toPrecision(4)) - 1) > 1e-9 ? "about " : ""}${num(s.n)} ${unit(s.top, s.bot)}.` :
+    chain.length ? "Which unit still needs to go?" : `Turn ${num(s.p.n)} ${unit(s.p.top, s.p.bot)} into ${unit(...s.p.want)}.`;
+  $("say").className = won ? "big net" : "big";
+  $("cards").innerHTML = "";
+  s.p.cards.flatMap(c => [c, flip(c)]).forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", "Multiply by " + speak(c));
+    b.innerHTML = face(show(c.n) + " " + c.top[0], show(c.d) + " " + c.bot[0]);
+    b.disabled = won || chain.length >= 6;
+    b.onclick = () => { chain.push(c); build(); };
+    $("cards").append(b);
+  });
+  $("undo").disabled = $("clear").disabled = !chain.length;
+  $("puzzles").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.textContent === puzzle));
+}
+$("undo").onclick = () => { chain.pop(); build(); };
+$("clear").onclick = () => { chain = []; build(); };
+function choices(box, names, pick) { names.forEach(n => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => pick(n); $(box).append(b); }); }
+choices("puzzles", Object.keys(puzzles), n => { puzzle = n; chain = []; build(); });
+
+const asks = {
+  "Speed": ["A cart rolls 12 m in 3 s. You want its speed, in m/s.", [["12 m × 3 s", "36 m·s"], ["12 m ÷ 3 s", "4 m/s", 1], ["3 s ÷ 12 m", "0.25 s/m"]]],
+  "Force": ["A 2 kg cart gains speed at 3 m/s². You want the net force, in newtons. 1 N = 1 kg·m/s².", [["2 kg × 3 m/s²", "6 kg·m/s², which is 6 N", 1], ["2 kg ÷ 3 m/s²", "0.67 kg·s²/m"], ["3 m/s² ÷ 2 kg", "1.5 m/(kg·s²)"]]],
+  "Stopping force": ["A glove takes 3 N·s of momentum out of a ball in 0.1 s. You want the average force, in newtons.", [["3 N·s × 0.1 s", "0.3 N·s²"], ["0.1 s ÷ 3 N·s", "0.033 1/N"], ["3 N·s ÷ 0.1 s", "30 N", 1]]],
+  "Time": ["A runner covers 100 m at 8 m/s. You want the time, in seconds.", [["100 m × 8 m/s", "800 m²/s"], ["100 m ÷ 8 m/s", "12.5 s", 1], ["8 m/s ÷ 100 m", "0.08 1/s"]]],
+  "Turning": ["A bike takes an 8 m radius bend at 4 m/s. You want its acceleration, in m/s².", [["4 m/s ÷ 8 m", "0.5 1/s"], ["(4 m/s)² ÷ 8 m", "2 m/s²", 1], ["(4 m/s)² × 8 m", "128 m³/s²"]]]};
+function ask(n) {
+  $("ask").textContent = asks[n][0];
+  $("check").textContent = "";
+  $("tries").innerHTML = "";
+  asks[n][1].forEach(([t, r, ok]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = t;
+    b.onclick = () => {
+      $("check").textContent = `${t} = ${r}. ` + (ok ? "The unit fits." : "That isn't the unit we need.");
+      $("check").className = ok ? "net" : "force";
+    };
+    $("tries").append(b);
+  });
+  $("asks").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.textContent === n));
+}
+choices("asks", Object.keys(asks), ask);
+
+const pairs = [["km/h", "m/s", 1 / 3.6], ["mph", "km/h", 1.609344], ["m", "cm", 100], ["cm", "mm", 10], ["km", "m", 1000], ["in", "cm", 2.54], ["ft", "m", .3048], ["mi", "km", 1.609344], ["min", "s", 60], ["h", "s", 3600], ["g", "kg", .001], ["lb", "kg", .45359237], ["lbf", "N", 4.4482216152605], ["rpm", "rad/s", Math.PI / 30], ["degrees", "rad", Math.PI / 180]];
+pairs.slice().forEach(([a, b, f]) => pairs.push([b, a, 1 / f]));
+pairs.forEach(([a, b], i) => $("unit").add(new Option(`${a} to ${b}`, i)));
+function convert() {
+  const [a, b, f] = pairs[$("unit").value], x = $("num").valueAsNumber;
+  const r = v => Number(v.toPrecision(6)).toLocaleString("en-US", {maximumSignificantDigits: 6});
+  $("conv").textContent = Number.isNaN(x) ? "Enter a number." : `${r(x)} ${a} = ${r(x * f)} ${b}`;
+}
+$("num").oninput = $("unit").onchange = convert;
+
+const sheet = [
+  ["Speed", "distance ÷ time", "6 m ÷ 3 s = 2 m/s", "Speed uses the length of the path. Average velocity uses displacement and includes direction."],
+  ["Constant acceleration", "v = v₀ + at", "2 m/s + (2 m/s²)(2 s) = 6 m/s", "Displacement is v₀t + ½at². Starting from rest, that is ½at²."],
+  ["Net force", "ΣF = ma", "60 N − 20 N = 40 N", "Choose a positive direction first. Divide by 10 kg to get 4 m/s²."],
+  ["Weight", "W = mg", "60 kg × 9.8 N/kg = 588 N", "Your mass is the same on the Moon. Your weight is about one sixth."],
+  ["Elevator scale", "N = m(g + a)", "60 kg × (10 + 2) m/s² = 720 N", "Up is positive. Here g is rounded to 10. The scale reads the support force."],
+  ["Friction limit", "Fₛ ≤ μₛN", "0.5 × 800 N = 400 N at most", "Static friction only matches the push, up to this limit."],
+  ["Momentum", "p = mv", "10 kg × 4 m/s = 40 kg·m/s", "Momentum has a direction, the same as the velocity."],
+  ["Impulse", "J = Δp = F × Δt", "100 N × 0.03 s = 3 N·s", "Use the average force. Taking 0.10 s for the same impulse needs only 30 N."],
+  ["Torque", "τ = F × d", "20 N × 0.5 m = 10 N·m", "Measure d from the pivot, at right angles to the force."],
+  ["Balance", "ΣF = 0 and Στ = 0", "300 N × 0.4 m = 80 N × 1.5 m", "Wheelbarrow example, leaving out the weight of the barrow itself."],
+  ["Center of mass", "x = Σ(mx) ÷ Σm", "1 kg at 0 m and 3 kg at 4 m: 3 m", "The balance point is closer to the heavier load."],
+  ["Spin rate", "ω = 2π × rpm ÷ 60", "60 rpm = 6.28 rad/s", "A point on the rim of a wheel moves at v = ωr."],
+  ["Circular motion", "a = v² ÷ r", "(4 m/s)² ÷ 8 m = 2 m/s²", "The acceleration points toward the center. Twice the speed needs four times as much."],
+  ["Moment of inertia", "I = Σmr²", "2 × 1 kg × (0.5 m)² = 0.5 kg·m²", "For small masses, r is each one's distance from the spin axis."],
+  ["Angular momentum", "L = Iω", "2 kg·m² × 2 rad/s = 4 kg·m²/s", "With no outside torque, a skater who pulls in spins faster."],
+  ["Kinetic energy", "K = ½mv²", "½ × 10 kg × (4 m/s)² = 80 J", "1 J = 1 kg·m²/s² = 1 N·m."],
+  ["Power", "P = work ÷ time", "600 J ÷ 3 s = 200 W", "1 W = 1 J/s."]];
+$("sheet").innerHTML = sheet.map(([h, f, e, n]) => `<article><h3>${h}</h3><b class="force">${f}</b><p>${e}</p><p class="soft">${n}</p></article>`).join("");
+$("find").oninput = () => {
+  const q = $("find").value.trim().toLowerCase();
+  let hits = 0;
+  $("sheet").querySelectorAll("article").forEach(a => { a.hidden = !a.textContent.toLowerCase().includes(q); if (!a.hidden) hits++; });
+  $("none").hidden = hits > 0;
+};
+build(); ask("Speed"); convert();
+</script>
+</body>
+</html>

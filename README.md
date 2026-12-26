@@ -19,6 +19,9 @@ The first eight experiments share a single self-contained page. Each numbered li
 - [06 · The hay wagon race](https://bentlema.github.io/motion-labs/Newton-Labs.html#06) · Pull two loaded wagons from rest. See how much extra pull it takes to double the speed.
 - [07 · The balloon ride](https://bentlema.github.io/motion-labs/Newton-Labs.html#07) · Flip a balloon on a string. Follow the escaping air and the balloon as they move apart.
 - [08 · The mine cart catch](https://bentlema.github.io/motion-labs/Newton-Labs.html#08) · Couple a moving cart to a parked one. Compare momentum and kinetic energy before and after.
+- [Cancel the units](https://bentlema.github.io/motion-labs/Units-Lab.html) · Convert units with cards that cancel, then use the converter and formula sheet.
+- [Match the graph](https://bentlema.github.io/motion-labs/Motion-Graph-Lab.html) · Drive a cart to copy a motion graph. Compare braking distances at twice the speed.
+- [Catch the ball](https://bentlema.github.io/motion-labs/Projectile-Motion-Lab.html) · Place a cup where a launched ball will land, then compare launch angles.
 - [Stuck truck forces](https://bentlema.github.io/motion-labs/Free-Body-Diagram-Lab.html) · Bend a rope to move a stuck truck, balance the forces on a motorcycle and choose which object to circle.
 - [Sled friction](https://bentlema.github.io/motion-labs/Friction-Lab.html) · Pull a loaded sled on different surfaces. Give it a nudge and find the gap between static and kinetic friction.
 

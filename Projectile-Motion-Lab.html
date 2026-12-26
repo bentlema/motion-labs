@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projectile Motion Lab: Catch the Ball</title>
+<style>
+:root{--bg:#0b1826;--panel:#122536;--text:#f5f8fa;--soft:#b9c9d4;--force:#ffa24a;--vel:#5db8ff;--net:#62e6c0;--line:#33506a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,sans-serif}
+main,header,footer{max-width:960px;margin:auto;padding:20px 16px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 8px}
+h2{font-size:25px;margin:0 0 4px}
+p{margin:6px 0 12px}
+a{color:var(--vel)}
+section{background:var(--panel);border-radius:16px;padding:20px 16px;margin:0 0 22px}
+svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}
+svg text{fill:var(--text);font:600 20px system-ui,sans-serif}
+label{display:block;margin:14px 0 0;font-weight:600}
+input[type=range]{width:100%;height:32px;accent-color:var(--force)}
+.out{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:20px;font-weight:700;margin:12px 0 0}
+.force{color:var(--force)}.net{color:var(--net)}.vel{color:var(--vel)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:600 17px system-ui,sans-serif;color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--net)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--vel);outline-offset:2px}
+@media(max-width:600px){svg text{font-size:27px}}
+details{border-top:1px solid var(--line);padding:10px 0 0;margin:12px 0 0}
+summary{cursor:pointer;font-weight:600}
+svg+svg{margin-top:8px}
+button:disabled{opacity:.45;cursor:default}
+</style>
+</head>
+<body>
+<header>
+<h1>Catch the Ball</h1>
+<p>Sideways motion and falling happen at the same time, on one clock. Use that to predict where the ball will land.</p>
+</header>
+<main>
+<section aria-labelledby="h1a">
+<h2 id="h1a">1. Where does the cup go?</h2>
+<p>One ball is launched. At the same instant, a second ball is dropped from the same height. The cup is sunk into the floor, so its rim is level with the ground. Place it first, then launch.</p>
+<svg id="scene" viewBox="0 0 900 430" role="img" aria-label="A launched ball, a dropped ball and a cup on a floor marked in meters"></svg>
+<label for="speed">Launch speed: <span id="speedV"></span></label>
+<input id="speed" type="range" min="0" max="10" step="0.5" value="4">
+<label for="angle">Launch angle: <span id="angleV"></span></label>
+<input id="angle" type="range" min="0" max="80" step="1" value="0">
+<label for="height">Height above the floor: <span id="heightV"></span></label>
+<input id="height" type="range" min="0.5" max="3" step="0.01" value="1.23">
+<label for="cup">Cup: <span id="cupV"></span></label>
+<input id="cup" type="range" min="0" max="13" step="0.05" value="1">
+<div class="choices"><button id="go" type="button">Launch</button><button id="slow" type="button">Launch in slow motion</button><button id="move" type="button">Move the cup for me</button></div>
+<div class="out" aria-live="polite"><span id="result"></span></div>
+<div class="out"><span class="force" id="ballOut"></span><span class="vel" id="dropOut"></span></div>
+<details><summary>A sideways launch at 4 m/s from 1.23 m. Where should the cup go?</summary><p>At 2 m. Falling 1.23 m takes about 0.5 s, and 4 m/s × 0.5 s = 2 m.</p></details>
+<details><summary>Same height, but 5 m/s. Does the ball stay up longer?</summary><p>No. A sideways launch gives it no upward speed, so it still falls for about 0.5 s. It lands farther away, at about 2.5 m.</p></details>
+<details><summary>What changes when you tilt the launcher upward?</summary><p>The ball starts with some upward speed, so it stays in the air longer than the dropped ball. The two no longer land together.</p></details>
+</section>
+<section aria-labelledby="h2a">
+<h2 id="h2a">2. Which angle goes farthest?</h2>
+<p>This ball leaves the ground and lands at the same level. The blue arrows split its launch velocity into sideways and upward parts. The dashed path is a second launch at the same speed.</p>
+<svg id="arcs" viewBox="0 0 900 480" role="img" aria-label="Two launch paths with the same speed and different angles"></svg>
+<label for="v2">Launch speed: <span id="v2V"></span></label>
+<input id="v2" type="range" min="4" max="12" step="0.5" value="10">
+<label for="a2">Launch angle: <span id="a2V"></span></label>
+<input id="a2" type="range" min="5" max="85" step="1" value="37">
+<div class="out" aria-live="polite"><span class="vel" id="parts"></span></div>
+<div class="out"><span class="force" id="range"></span><span class="net" id="peak"></span><span id="air"></span></div>
+<details><summary>Which two angles land in the same spot?</summary><p>Any two that add up to 90°, such as 37° and 53°. The steeper one stays up longer but moves sideways more slowly.</p></details>
+<details><summary>Which angle goes farthest?</summary><p>45°, as long as the ball lands at the height it left from. Launched from above the ground, the best angle is lower. Try it with the first experiment.</p></details>
+<details><summary>What happens to the range at twice the speed?</summary><p>It gets four times as long. The ball moves sideways twice as fast and stays up twice as long.</p></details>
+</section>
+<p>These experiments leave out air resistance and spin, and use g = 9.81 m/s².</p>
+</main>
+<footer>
+<p><a href="https://www.youtube.com/watch?v=Ku3OUy6PdpI">Watch the lesson</a> · <a href="https://bentlema.github.io/motion-labs/">All labs</a> · <a href="https://bentlema.github.io/motion-labs/#videos">Watch the series</a> · <a href="https://www.youtube.com/channel/UCA1CpVTuWs03Xlc-2wj1cBA?sub_confirmation=1">Subscribe on YouTube</a></p>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (n, d = 0) => n.toLocaleString("en-US", {maximumFractionDigits: d, minimumFractionDigits: d});
+function arrow(x, y, dx, dy, color, w = 7) {
+  const L = Math.hypot(dx, dy);
+  if (L < 4) return "";
+  const u = dx / L, v = dy / L, h = Math.min(L * .6, w * 4.4), s = h * .36, ex = x + dx, ey = y + dy;
+  const bx = ex - u * h, by = ey - v * h;
+  return `<path d="M${x} ${y}L${ex - u * h * .7} ${ey - v * h * .7}" stroke="${color}" stroke-width="${w}"/>` +
+    `<path d="M${ex} ${ey}L${bx - v * s} ${by + u * s}L${bx + v * s} ${by - u * s}Z" fill="${color}"/>`;
+}
+const G = 9.81, O = "#ffa24a", B = "#5db8ff", CUP = .1;
+let clock = null, frame = 0, done = false;
+function shot() {
+  const v = +$("speed").value, r = +$("angle").value * Math.PI / 180, h = +$("height").value;
+  const vx = v * Math.cos(r), vy = v * Math.sin(r), T = (vy + Math.sqrt(vy * vy + 2 * G * h)) / G;
+  return {v, h, vx, vy, T, x: vx * T, drop: Math.sqrt(2 * h / G)};
+}
+function scene() {
+  const s = shot(), c = +$("cup").value, base = 385, x0 = 50;
+  // Fit the farthest and highest this speed could reach, so the scale doesn't give the answer away.
+  const far = Math.max(3, s.v * Math.sqrt(s.v * s.v + 2 * G * s.h) / G, c + .3), high = s.h + s.v * s.v / (2 * G);
+  const k = Math.min(820 / far, 335 / high), X = x => x0 + x * k, Y = y => base - y * k, R = 10;
+  const t = clock === null ? 0 : clock, y = t => Math.max(0, s.h + s.vy * t - G * t * t / 2), yd = t => Math.max(0, s.h - G * t * t / 2);
+  $("speedV").textContent = fmt(s.v, 1) + " m/s";
+  $("angleV").textContent = +$("angle").value ? $("angle").value + "° upward" : "sideways";
+  $("heightV").textContent = fmt(s.h, 2) + " m";
+  $("cupV").textContent = fmt(c, 2) + " m from the launcher";
+  const wide = Math.max(CUP * k, 5), a = X(c) - wide, b = X(c) + wide;
+  let q = `<path d="M0 ${base}H${a}M${b} ${base}H900" stroke="#b9c9d4" stroke-width="4"/><path d="M${a} ${base}l${wide * .25} 34H${b - wide * .25}L${b} ${base}" fill="#62e6c0" fill-opacity=".3" stroke="#62e6c0" stroke-width="4"/>`;
+  const every = k * 1 < 75 ? 2 : 1;
+  for (let m = 0; X(m) < 890; m++) {
+    q += `<path d="M${X(m)} ${base}v-9" stroke="#b9c9d4" stroke-width="3"/>`;
+    if (m % every === 0 && Math.abs(X(m) - X(c)) > wide + 24) q += `<text x="${X(m)}" y="${base + 30}" text-anchor="middle">${m}${m ? "" : " m"}</text>`;
+  }
+  q += `<path d="M${x0 - 24} ${Y(s.h)}H${x0 + 10}M${x0 - 24} ${Y(s.h)}V${base}" stroke="#33506a" stroke-width="8" fill="none"/>`;
+  const ball = (x, y, c, o = 1, r = R) => `<circle cx="${X(x)}" cy="${Y(y) - R}" r="${r}" fill="${c}" opacity="${o}"/>`;
+  for (let n = 0; clock !== null && n * .1 <= t + 1e-9; n++) {
+    if (n * .1 <= s.drop) q += ball(0, yd(n * .1), B, .45, 5);
+    if (n * .1 <= s.T) q += ball(s.vx * n * .1, y(n * .1), O, .45, 5);
+  }
+  if (clock !== null && !s.vy && !done) q += `<path d="M${X(0)} ${Y(yd(t)) - R}H${X(s.vx * t)}" stroke="#f5f8fa" stroke-width="2" stroke-dasharray="7 7"/>`;
+  if (clock === null) q += arrow(X(0) + 12, Y(s.h) - R, s.vx * 14, -s.vy * 14, B);
+  const tt = Math.min(t, s.T);
+  q += ball(0, yd(Math.min(t, s.drop)), B) + ball(s.vx * tt, y(tt), O);
+  $("scene").innerHTML = q;
+  $("ballOut").textContent = done ? `Launched ball: ${fmt(s.x, 2)} m in ${fmt(s.T, 2)} s` : "";
+  $("dropOut").textContent = done ? `Dropped ball: ${fmt(s.drop, 2)} s` : "";
+  const miss = s.x - c;
+  $("result").textContent = !done ? (clock === null ? "Place the cup, then launch." : "In the air…") :
+    Math.abs(miss) <= CUP ? "Caught it!" : `Missed. It landed ${fmt(Math.abs(miss), 2)} m ${miss > 0 ? "past" : "short of"} the cup.`;
+}
+function reset() { cancelAnimationFrame(frame); clock = null; done = false; scene(); }
+function launch(rate) {
+  reset();
+  const s = shot(), end = Math.max(s.T, s.drop);
+  let t0;
+  const step = now => {
+    t0 = t0 ?? now;
+    clock = Math.min(end, (now - t0) / 1000 * rate);
+    done = clock >= end;
+    scene();
+    if (!done) frame = requestAnimationFrame(step);
+  };
+  frame = requestAnimationFrame(step);
+}
+$("go").onclick = () => launch(1);
+$("slow").onclick = () => launch(.2);
+$("move").onclick = () => { $("cup").value = (1 + Math.random() * 6).toFixed(1); reset(); };
+["speed", "angle", "height", "cup"].forEach(id => $(id).oninput = reset);
+
+function arcs() {
+  const v = +$("v2").value, d = +$("a2").value, k = 53, x0 = 40, base = 430;
+  const at = d => { const r = d * Math.PI / 180, vx = v * Math.cos(r), vy = v * Math.sin(r), T = 2 * vy / G; return {vx, vy, T, x: vx * T, top: vy * vy / (2 * G)}; };
+  // A thrown ball follows a parabola, which one quadratic curve draws exactly.
+  const path = (s, extra) => `<path d="M${x0} ${base}Q${x0 + s.x * k / 2} ${base - 2 * s.top * k} ${x0 + s.x * k} ${base}" fill="none" stroke-width="5" ${extra}/>`;
+  const s = at(d), o = at(90 - d);
+  let q = `<path d="M0 ${base}H900" stroke="#b9c9d4" stroke-width="4"/>`;
+  for (let m = 0; m <= 16; m++) q += `<path d="M${x0 + m * k} ${base}v-9" stroke="#b9c9d4" stroke-width="3"/>` + (m % 2 ? "" : `<text x="${x0 + m * k}" y="${base + 32}" text-anchor="middle">${m}${m ? "" : " m"}</text>`);
+  q += path(o, `stroke="#b9c9d4" stroke-dasharray="10 10"`) + path(s, `stroke="${O}"`);
+  q += arrow(x0, base, s.vx * 13, 0, B) + arrow(x0, base, 0, -s.vy * 13, B);
+  q += `<circle cx="${x0 + s.x * k / 2}" cy="${base - s.top * k}" r="8" fill="#62e6c0"/><circle cx="${x0 + s.x * k}" cy="${base}" r="10" fill="${O}"/>`;
+  $("arcs").innerHTML = q;
+  $("v2V").textContent = fmt(v, 1) + " m/s";
+  $("a2V").textContent = d + "°" + (d === 45 ? "" : ` (dashed: ${90 - d}°)`);
+  $("parts").textContent = `Sideways: ${fmt(s.vx, 1)} m/s · Upward: ${fmt(s.vy, 1)} m/s`;
+  $("range").textContent = `Range: ${fmt(s.x, 1)} m`;
+  $("peak").textContent = `Peak: ${fmt(s.top, 2)} m`;
+  $("air").textContent = `In the air: ${fmt(s.T, 2)} s`;
+}
+$("v2").oninput = $("a2").oninput = arcs;
+scene(); arcs();
+</script>
+</body>
+</html>
